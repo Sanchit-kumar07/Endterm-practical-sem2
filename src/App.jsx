@@ -1,23 +1,33 @@
-import React, { useState } from "react";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+
+// Pages (defined in same file)
+function Home() {
+  return <h2>Home Page</h2>;
+}
+
+function About() {
+  return <h2>About Page</h2>;
+}
+
+function Content() {
+  return <h2>Content Page</h2>;
+}
 
 function App() {
-  
-  const [name, setName] = useState("");
-
   return (
-    <div>
-      <h3>Enter your name:</h3>
+    <BrowserRouter>
+      <nav>
+        <Link to="/">Home</Link> |{" "}
+        <Link to="/about">About</Link> |{" "}
+        <Link to="/content">Content</Link>
+      </nav>
 
-      {/* input field */}
-      <input
-        type="text"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
-
-      {/* display name in real time */}
-      <p>Your name is: {name}</p>
-    </div>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/content" element={<Content />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
